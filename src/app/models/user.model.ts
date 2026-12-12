@@ -1,6 +1,7 @@
+// משתמשת, כמו שהשרת מחזיר אותה (UserDto) - בלי סיסמה
 export interface User {
   id: number;
   name: string;
-  password: string;
-  isAdmin: boolean;
+  email: string;
+  role: string; // 'Admin' או 'User'
 }
