@@ -1,1 +1,59 @@
-<p>register works!</p>
+<!-- עמוד הרשמה -->
+<div class="register-page">
+  <h1>הרשמה</h1>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <!-- שם משתמש -->
+    <label>שם משתמש</label>
+    <input type="text" formControlName="username" />
+    @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('required')) {
+      <p class="error">חובה למלא שם משתמש</p>
+    }
+    @if (registerForm.controls.username.touched && (registerForm.controls.username.hasError('minlength') || registerForm.controls.username.hasError('maxlength'))) {
+      <p class="error">שם המשתמש חייב להכיל 3 עד 20 תווים</p>
+    }
+    @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('pattern')) {
+      <p class="error">מותר רק אותיות באנגלית, ספרות וקו תחתון, בלי רווחים</p>
+    }
+
+    <!-- אימייל -->
+    <label>אימייל</label>
+    <input type="email" formControlName="email" />
+    @if (registerForm.controls.email.touched && registerForm.controls.email.hasError('required')) {
+      <p class="error">חובה למלא אימייל</p>
+    }
+    @if (registerForm.controls.email.touched && registerForm.controls.email.hasError('email')) {
+      <p class="error">אימייל לא תקין</p>
+    }
+
+    <!-- סיסמה -->
+    <label>סיסמה</label>
+    <input type="password" formControlName="password" />
+    @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('required')) {
+      <p class="error">חובה למלא סיסמה</p>
+    }
+    @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('minlength')) {
+      <p class="error">הסיסמה חייבת להכיל לפחות 8 תווים</p>
+    }
+    @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('pattern')) {
+      <p class="error">הסיסמה חייבת להכיל לפחות ספרה אחת ואות אחת באנגלית</p>
+    }
+
+    <!-- אימות סיסמה -->
+    <label>אימות סיסמה</label>
+    <input type="password" formControlName="verifyPassword" />
+    @if (registerForm.controls.verifyPassword.touched && registerForm.controls.verifyPassword.hasError('required')) {
+      <p class="error">חובה להקליד שוב את הסיסמה</p>
+    }
+
+    <!-- הודעת שגיאה כללית -->
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit">הרשמה</button>
+  </form>
+
+  <p>כבר רשומה? <a routerLink="/login">להתחברות</a></p>
+</div>
