@@ -3,13 +3,16 @@
   <h1>כל הטיולים</h1>
   <p>נמצאו {{ totalCount() }} טיולים</p>
 
-  @if (errorMessage()) {
-    <p class="error">{{ errorMessage() }}</p>
-
-      @if (auth.isAdmin()) {
+  <!-- כפתור הוספה: רק לאדמינית -->
+  @if (auth.isAdmin()) {
     <a routerLink="/add-trip">➕ הוספת טיול</a>
   }
+
+  <!-- הודעת שגיאה -->
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
   }
+
   <!-- הסינון -->
   <app-trip-filters (search)="applyFilters($event)" />
 
