@@ -1,0 +1,17 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.error {
+  color: red;
+}

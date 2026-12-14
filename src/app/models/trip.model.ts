@@ -1,3 +1,4 @@
+
 // טיול, כמו שהשרת מחזיר אותו (TripResponseDto)
 export interface Trip {
   id: number;
@@ -34,3 +35,13 @@ export interface TripForm {
   imageUrl: string;
   tagIds: number[];
 }
+// הסינון והמיון שאפשר לשלוח ב-GET /trips (כמו TripQuery בשרת)
+export interface TripFilters {
+  destination?: string;
+  minPrice?: number | null;
+  maxPrice?: number | null;
+  fromDate?: string;
+  toDate?: string;
+  sortBy?: string;   // 'date' או 'price'
+  sortDir?: string;  // 'asc' או 'desc'
+} 

@@ -1,0 +1,44 @@
+<!-- טופס סינון ומיון -->
+<form class="filters" [formGroup]="filtersForm" (ngSubmit)="onSearch()">
+
+  <label>יעד
+    <input type="text" formControlName="destination" placeholder="למשל Israel" />
+  </label>
+
+  <label>ממחיר
+    <input type="number" formControlName="minPrice" />
+  </label>
+
+  <label>עד מחיר
+    <input type="number" formControlName="maxPrice" />
+  </label>
+
+  <label>מתאריך
+    <input type="date" formControlName="fromDate" />
+  </label>
+
+  <label>עד תאריך
+    <input type="date" formControlName="toDate" />
+  </label>
+
+  <label>מיון לפי
+    <select formControlName="sortBy">
+      <option value="date">תאריך</option>
+      <option value="price">מחיר</option>
+    </select>
+  </label>
+
+  <label>כיוון
+    <select formControlName="sortDir">
+      <option value="asc">עולה</option>
+      <option value="desc">יורד</option>
+    </select>
+  </label>
+
+  <button type="submit">חיפוש</button>
+  <button type="button" (click)="onClear()">ניקוי</button>
+</form>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}

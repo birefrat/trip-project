@@ -1,1 +1,29 @@
-<p>all-trips works!</p>
+<!-- עמוד כל הטיולים -->
+<div class="all-trips-page">
+  <h1>כל הטיולים</h1>
+  <p>נמצאו {{ totalCount() }} טיולים</p>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+
+      @if (auth.isAdmin()) {
+    <a routerLink="/add-trip">➕ הוספת טיול</a>
+  }
+  }
+  <!-- הסינון -->
+  <app-trip-filters (search)="applyFilters($event)" />
+
+  <!-- הכרטיסים -->
+  <div class="trips-grid">
+    @for (trip of trips(); track trip.id) {
+      <app-trip-card [trip]="trip" />
+    } @empty {
+      <p>אין טיולים להצגה</p>
+    }
+  </div>
+
+  <!-- טען עוד: מופיע רק אם יש עוד עמודים -->
+  @if (hasMore()) {
+    <button (click)="loadMore()">טען עוד</button>
+  }
+</div>

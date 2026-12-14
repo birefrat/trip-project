@@ -1,0 +1,17 @@
+.trip-form-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 400px;
+}
+.tags {
+  display: flex;
+  gap: 12px;
+}
+.error {
+  color: red;
+}
+.delete {
+  background: #c0392b;
+  color: white;
+}

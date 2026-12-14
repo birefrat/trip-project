@@ -6,6 +6,7 @@ import { Welcome } from './pages/welcome/welcome';
 import { AllTrips } from './pages/all-trips/all-trips';
 import { MyTrips } from './pages/my-trips/my-trips';
 import { TripDetails } from './pages/trip-details/trip-details';
+import { TripFormPage } from './pages/trip-form/trip-form';
 
 export const routes: Routes = [
   // כתובת ריקה - מעבירים לעמוד ההתחברות
@@ -24,6 +25,8 @@ export const routes: Routes = [
       { path: 'all-trips', component: AllTrips },
       { path: 'my-trips', component: MyTrips },
       { path: 'trip-details/:id', component: TripDetails },
+      { path: 'add-trip', component: TripFormPage },
+      { path: 'edit-trip/:id', component: TripFormPage },
     ],
   },
 

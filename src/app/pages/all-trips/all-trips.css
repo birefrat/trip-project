@@ -1,0 +1,9 @@
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.error {
+  color: red;
+}
