@@ -1,12 +1,14 @@
 <!-- עמוד כל הטיולים -->
-<div class="all-trips-page">
-  <h1>כל הטיולים</h1>
-  <p>נמצאו {{ totalCount() }} טיולים</p>
+<div class="page">
 
-  <!-- כפתור הוספה: רק לאדמינית -->
-  @if (auth.isAdmin()) {
-    <a routerLink="/add-trip">➕ הוספת טיול</a>
-  }
+  <!-- כותרת + כפתור הוספה לאדמינית -->
+  <div class="page-head">
+    <h1>כל הטיולים</h1>
+    @if (auth.isAdmin()) {
+      <a class="btn" routerLink="/add-trip">➕ הוספת טיול</a>
+    }
+  </div>
+  <p class="count">נמצאו {{ totalCount() }} טיולים</p>
 
   <!-- הודעת שגיאה -->
   @if (errorMessage()) {
@@ -27,6 +29,8 @@
 
   <!-- טען עוד: מופיע רק אם יש עוד עמודים -->
   @if (hasMore()) {
-    <button (click)="loadMore()">טען עוד</button>
+    <div class="load-more">
+      <button class="primary" (click)="loadMore()">טען עוד</button>
+    </div>
   }
 </div>

@@ -1,9 +1,22 @@
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.page-head h1 {
+  margin: 0;
+  color: var(--main);
+}
+.count {
+  color: var(--muted);
+  margin: 4px 0 16px;
+}
 .trips-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 16px 0;
+  gap: 20px;
+  margin: 20px 0;
 }
-.error {
-  color: red;
+.load-more {
+  text-align: center;
 }

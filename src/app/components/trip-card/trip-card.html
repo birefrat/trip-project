@@ -1,29 +1,39 @@
 <!-- כרטיס טיול -->
 <div class="trip-card">
+
+  <!-- תמונה, ואם אין - ריבוע צבעוני -->
   @if (trip().imageUrl) {
     <img [src]="trip().imageUrl" [alt]="trip().name" />
-  }
-
-  <h3>{{ trip().name }}</h3>
-  <p>📍 {{ trip().destination }}</p>
-  <p>📅 {{ trip().date | date: 'dd/MM/yyyy' }}</p>
-  <p>💰 {{ trip().price }} ₪</p>
-
-  @if (trip().availableSeats > 0) {
-    <p>נשארו {{ trip().availableSeats }} מקומות</p>
   } @else {
-    <p class="full">הטיול מלא</p>
+    <div class="no-img">🧭</div>
   }
 
-  <!-- התגיות -->
-  <div class="tags">
-    @for (tag of trip().tags; track tag) {
-      <span class="tag">{{ tag }}</span>
+  <div class="body">
+    <h3>{{ trip().name }}</h3>
+    <p>📍 {{ trip().destination }}</p>
+    <p>📅 {{ trip().date | date: 'dd/MM/yyyy' }}</p>
+
+    <!-- התגיות -->
+    <div class="tags">
+      @for (tag of trip().tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+      }
+    </div>
+
+    @if (trip().availableSeats > 0) {
+      <span class="seats">נשארו {{ trip().availableSeats }} מקומות</span>
+    } @else {
+      <span class="full">הטיול מלא</span>
     }
-  </div>
 
-  <a [routerLink]="['/trip-details', trip().id]">לפרטים</a>
-    @if (auth.isAdmin()) {
-    <a [routerLink]="['/edit-trip', trip().id]">✏️ עריכה</a>
-  }
+    <div class="price">{{ trip().price }} ₪</div>
+
+    <!-- קישורים -->
+    <div class="card-actions">
+      <a [routerLink]="['/trip-details', trip().id]">לפרטים ←</a>
+      @if (auth.isAdmin()) {
+        <a [routerLink]="['/edit-trip', trip().id]">✏️ עריכה</a>
+      }
+    </div>
+  </div>
 </div>

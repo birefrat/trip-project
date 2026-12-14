@@ -1,1 +1,145 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== צבעים - משתנים שמשתמשים בהם בכל האתר ===== */
+:root {
+  --main: #0f5e66;       /* טורקיז כהה - הצבע הראשי */
+  --main-dark: #0a434a;  /* כשעוברים עם העכבר על כפתור */
+  --light: #e6f2f3;      /* טורקיז בהיר מאוד - תגיות */
+  --accent: #e8a33d;     /* זהב - הדגשה בתפריט */
+  --bg: #f6f8f8;         /* רקע האתר */
+  --text: #1f2a30;
+  --muted: #6b7b82;      /* טקסט משני (אפור) */
+  --danger: #c0392b;     /* אדום - שגיאות ומחיקה */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--main);
+}
+
+/* ===== כפתורים ===== */
+.primary, .btn {
+  background: var(--main);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.primary:hover, .btn:hover {
+  background: var(--main-dark);
+}
+.secondary {
+  background: #fff;
+  color: var(--main);
+  border: 1px solid var(--main);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.delete {
+  background: var(--danger);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ===== שדות בטפסים ===== */
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cfd8da;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--main);
+  box-shadow: 0 0 0 3px var(--light);
+}
+label {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ===== הודעת שגיאה ===== */
+.error {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 2px 0 0;
+}
+
+/* ===== תגית (כדור צבעוני) ===== */
+.tag {
+  background: var(--light);
+  color: var(--main);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===== קופסת התחברות/הרשמה (גם אפרת משתמשת בזה בלוגין) ===== */
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--main), #3aa1a8);
+}
+.auth-box {
+  background: #fff;
+  width: 380px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.auth-box h1 {
+  margin: 0 0 4px;
+  color: var(--main);
+  text-align: center;
+}
+.auth-box .sub {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.auth-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.auth-box button {
+  margin-top: 14px;
+  width: 100%;
+}
+.auth-box .bottom {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* ===== עמוד רגיל (בתוך התפריט) ===== */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}

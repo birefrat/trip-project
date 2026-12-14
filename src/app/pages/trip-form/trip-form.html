@@ -1,67 +1,77 @@
 <!-- טופס הוספה / עריכה של טיול -->
-<div class="trip-form-page">
-  <h1>{{ tripId() ? 'עריכת טיול' : 'הוספת טיול' }}</h1>
+<div class="page">
+  <div class="form-box">
+    <h1>{{ tripId() ? 'עריכת טיול' : 'הוספת טיול' }}</h1>
 
-  <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
 
-    <label>שם הטיול</label>
-    <input type="text" formControlName="name" />
-    @if (tripForm.controls.name.touched && tripForm.controls.name.invalid) {
-      <p class="error">חובה למלא שם</p>
-    }
-
-    <label>יעד</label>
-    <input type="text" formControlName="destination" />
-    @if (tripForm.controls.destination.touched && tripForm.controls.destination.invalid) {
-      <p class="error">חובה למלא יעד</p>
-    }
-
-    <label>תאריך</label>
-    <input type="date" formControlName="date" />
-    @if (tripForm.controls.date.touched && tripForm.controls.date.invalid) {
-      <p class="error">חובה לבחור תאריך</p>
-    }
-
-    <label>מחיר</label>
-    <input type="number" formControlName="price" />
-    @if (tripForm.controls.price.touched && tripForm.controls.price.invalid) {
-      <p class="error">מחיר בין 0 ל-100,000</p>
-    }
-
-    <label>מספר מקומות</label>
-    <input type="number" formControlName="maxPeople" />
-    @if (tripForm.controls.maxPeople.touched && tripForm.controls.maxPeople.invalid) {
-      <p class="error">מספר מקומות בין 1 ל-500</p>
-    }
-
-    <label>תיאור</label>
-    <textarea formControlName="description"></textarea>
-
-    <label>קישור לתמונה</label>
-    <input type="text" formControlName="imageUrl" />
-
-    <!-- תגיות -->
-    <label>תגיות</label>
-    <div class="tags">
-      @for (tag of allTags; track tag.id) {
-        <label class="tag-option">
-          <input type="checkbox" [checked]="isTagSelected(tag.id)" (change)="toggleTag(tag.id)" />
-          {{ tag.name }}
-        </label>
+      <label>שם הטיול</label>
+      <input type="text" formControlName="name" />
+      @if (tripForm.controls.name.touched && tripForm.controls.name.invalid) {
+        <p class="error">חובה למלא שם</p>
       }
-    </div>
 
-    @if (errorMessage()) {
-      <p class="error">{{ errorMessage() }}</p>
-    }
+      <label>יעד</label>
+      <input type="text" formControlName="destination" />
+      @if (tripForm.controls.destination.touched && tripForm.controls.destination.invalid) {
+        <p class="error">חובה למלא יעד</p>
+      }
 
-    <button type="submit">שמירה</button>
+      <!-- תאריך, מחיר ומקומות - בשורה אחת -->
+      <div class="row">
+        <div>
+          <label>תאריך</label>
+          <input type="date" formControlName="date" />
+          @if (tripForm.controls.date.touched && tripForm.controls.date.invalid) {
+            <p class="error">חובה לבחור תאריך</p>
+          }
+        </div>
+        <div>
+          <label>מחיר</label>
+          <input type="number" formControlName="price" />
+          @if (tripForm.controls.price.touched && tripForm.controls.price.invalid) {
+            <p class="error">בין 0 ל-100,000</p>
+          }
+        </div>
+        <div>
+          <label>מקומות</label>
+          <input type="number" formControlName="maxPeople" />
+          @if (tripForm.controls.maxPeople.touched && tripForm.controls.maxPeople.invalid) {
+            <p class="error">בין 1 ל-500</p>
+          }
+        </div>
+      </div>
 
-    <!-- מחיקה: רק בעריכה -->
-    @if (tripId()) {
-      <button type="button" class="delete" (click)="onDelete()">מחיקת הטיול</button>
-    }
-  </form>
+      <label>תיאור</label>
+      <textarea rows="3" formControlName="description"></textarea>
 
-  <a routerLink="/all-trips">חזרה לכל הטיולים</a>
+      <label>קישור לתמונה</label>
+      <input type="text" formControlName="imageUrl" />
+
+      <!-- תגיות -->
+      <label>תגיות</label>
+      <div class="tags">
+        @for (tag of allTags; track tag.id) {
+          <label class="tag-option">
+            <input type="checkbox" [checked]="isTagSelected(tag.id)" (change)="toggleTag(tag.id)" />
+            {{ tag.name }}
+          </label>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="primary">שמירה</button>
+        <!-- מחיקה: רק בעריכה -->
+        @if (tripId()) {
+          <button type="button" class="delete" (click)="onDelete()">מחיקת הטיול</button>
+        }
+      </div>
+    </form>
+
+    <p><a routerLink="/all-trips">חזרה לכל הטיולים</a></p>
+  </div>
 </div>
