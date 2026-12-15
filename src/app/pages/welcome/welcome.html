@@ -1,1 +1,13 @@
-<p>welcome works!</p>
+<!-- עמוד פתיחה -->
+@let user = auth.currentUser();
+
+<div class="page welcome">
+  <h1>שלום, {{ user?.name }} 👋</h1>
+  <p>כאן אפשר למצוא טיולים, להירשם אליהם ולנהל את ההזמנות שלך.</p>
+
+  <!-- קיצורי דרך -->
+  <div class="actions">
+    <a class="btn" routerLink="/all-trips">לכל הטיולים</a>
+    <a class="secondary" routerLink="/my-trips">להזמנות שלי</a>
+  </div>
+</div>

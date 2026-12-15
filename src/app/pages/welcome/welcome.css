@@ -1,0 +1,20 @@
+.welcome {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actions .secondary {
+  text-decoration: none;
+}

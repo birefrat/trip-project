@@ -1,1 +1,27 @@
-<p>home works!</p>
+<!-- פס עליון: מוצג בכל העמודים הפנימיים -->
+<header class="topbar">
+  <a class="logo" routerLink="/home">🧭 Trip Planner</a>
+
+  <!-- הכפתורים. routerLinkActive מדגיש את העמוד הנוכחי -->
+  <nav>
+    <a routerLink="/all-trips" routerLinkActive="active">כל הטיולים</a>
+    <a routerLink="/my-trips" routerLinkActive="active">הטיולים שלי</a>
+    <button type="button" (click)="logout()">יציאה</button>
+  </nav>
+
+  <!-- שם המשתמשת המחוברת. @let שומר את הערך במשתנה בתוך ה-HTML -->
+  @let user = auth.currentUser();
+  @if (user) {
+    <span class="user">
+      שלום, {{ user.name }}
+      @if (auth.isAdmin()) {
+        <span class="badge">אדמינית</span>
+      }
+    </span>
+  }
+</header>
+
+<!-- כאן מתחלפים העמודים: welcome, all-trips, my-trips... -->
+<main>
+  <router-outlet />
+</main>

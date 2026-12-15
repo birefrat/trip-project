@@ -1,0 +1,57 @@
+/* הפס העליון */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--main);
+  color: #fff;
+}
+
+.logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* הכפתורים */
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a, nav button {
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+nav a:hover, nav button:hover {
+  background: var(--main-dark);
+}
+
+/* העמוד הנוכחי מודגש בזהב */
+nav a.active {
+  background: var(--accent);
+  color: var(--text);
+}
+
+/* שם המשתמשת - נדחף לצד השני של הפס */
+.user {
+  margin-inline-start: auto;
+}
+
+.badge {
+  background: var(--accent);
+  color: var(--text);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-inline-start: 6px;
+}
