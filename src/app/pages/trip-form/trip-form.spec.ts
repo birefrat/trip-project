@@ -1,16 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TripForm } from './trip-form';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TripFormPage } from './trip-form';
 
-describe('TripForm', () => {
-  let component: TripForm;
-  let fixture: ComponentFixture<TripForm>;
+describe('TripFormPage', () => {
+  let component: TripFormPage;
+  let fixture: ComponentFixture<TripFormPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TripForm],
+      imports: [TripFormPage],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TripForm);
+    fixture = TestBed.createComponent(TripFormPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
