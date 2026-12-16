@@ -4,10 +4,11 @@ import { form, required, FormField, FormRoot } from '@angular/forms/signals';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../services/auth-service';
+import { Logo } from '../../components/logo/logo';
 
 // עמוד התחברות: שם משתמש וסיסמה, ושליחה לשרת (POST /login)
 @Component({
-  imports: [FormField, FormRoot, RouterLink],
+  imports: [FormField, FormRoot, RouterLink, Logo],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -24,8 +25,8 @@ export class Login {
     this.loginModel,
     // החוקים - כמו [Required] ב-LoginDto בשרת
     (path) => {
-      required(path.username, { message: 'חובה למלא שם משתמש' });
-      required(path.password, { message: 'חובה למלא סיסמה' });
+      required(path.username, { message: 'Username is required' });
+      required(path.password, { message: 'Password is required' });
     },
     {
       // השליחה: רצה רק אם הטופס תקין
@@ -43,7 +44,7 @@ export class Login {
             const status = (err as HttpErrorResponse).status;
             return {
               kind: 'server',
-              message: status === 401 ? 'שם משתמש או סיסמה שגויים' : 'שגיאה בהתחברות, נסי שוב',
+              message: status === 401 ? 'Wrong username or password' : 'Login failed, please try again',
             };
           }
         },

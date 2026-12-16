@@ -15,6 +15,9 @@ export class TripFiltersForm {
 
   errorMessage = signal('');
 
+  // התגיות שיש בשרת (מנתוני ההתחלה)
+  allTags = ['Nature', 'City', 'Family', 'Hiking'];
+
   // שדות הסינון (כמו TripQuery בשרת)
   filtersForm = new FormGroup({
     destination: new FormControl(''),
@@ -22,9 +25,23 @@ export class TripFiltersForm {
     maxPrice: new FormControl<number | null>(null),
     fromDate: new FormControl(''),
     toDate: new FormControl(''),
+    tags: new FormControl<string[]>([], { nonNullable: true }),
     sortBy: new FormControl('date'),
     sortDir: new FormControl('asc'),
   });
+
+  // האם התגית מסומנת?
+  isTagSelected(tag: string) {
+    return this.filtersForm.controls.tags.value.includes(tag);
+  }
+
+  // לחיצה על תגית: מסמנים או מורידים סימון, ומחפשים מיד
+  toggleTag(tag: string) {
+    const current = this.filtersForm.controls.tags.value;
+    const updated = current.includes(tag) ? current.filter((t) => t !== tag) : [...current, tag];
+    this.filtersForm.controls.tags.setValue(updated);
+    this.onSearch();
+  }
 
   // לחיצה על "חיפוש"
   onSearch() {
@@ -33,13 +50,13 @@ export class TripFiltersForm {
 
     // מחיר מינימום גדול ממקסימום - לא שולחים
     if (v.minPrice != null && v.maxPrice != null && v.minPrice > v.maxPrice) {
-      this.errorMessage.set('מחיר מינימום לא יכול להיות גדול ממחיר מקסימום');
+      this.errorMessage.set('Min price cannot be greater than max price');
       return;
     }
 
     // תאריך התחלה אחרי תאריך סיום - לא שולחים
     if (v.fromDate && v.toDate && v.fromDate > v.toDate) {
-      this.errorMessage.set('תאריך ההתחלה לא יכול להיות אחרי תאריך הסיום');
+      this.errorMessage.set('Start date cannot be after end date');
       return;
     }
 
@@ -50,6 +67,7 @@ export class TripFiltersForm {
       maxPrice: v.maxPrice,
       fromDate: v.fromDate ?? '',
       toDate: v.toDate ?? '',
+      tags: v.tags ?? [],
       sortBy: v.sortBy ?? 'date',
       sortDir: v.sortDir ?? 'asc',
     });
@@ -63,6 +81,7 @@ export class TripFiltersForm {
       maxPrice: null,
       fromDate: '',
       toDate: '',
+      tags: [],
       sortBy: 'date',
       sortDir: 'asc',
     });

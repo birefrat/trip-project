@@ -2,11 +2,12 @@ import { Component, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
+import { Logo } from '../../components/logo/logo';
 import { User } from '../../models/user.model';
 
 // עמוד הרשמה: שם משתמש, אימייל, סיסמה ואימות סיסמה, ושליחה לשרת (POST /users)
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Logo],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
@@ -45,7 +46,7 @@ export class Register {
 
     // 1. הטופס לא תקין - לא שולחים
     if (this.registerForm.invalid) {
-      this.errorMessage.set('יש למלא את כל השדות כראוי');
+      this.errorMessage.set('Please fill in all fields correctly');
       return;
     }
 
@@ -53,7 +54,7 @@ export class Register {
 
     // 2. הסיסמאות לא זהות - לא שולחים
     if (v.password !== v.verifyPassword) {
-      this.errorMessage.set('הסיסמאות לא תואמות');
+      this.errorMessage.set('Passwords do not match');
       return;
     }
 
@@ -67,9 +68,9 @@ export class Register {
       // שגיאה - מציגים הודעה ונשארים בעמוד
       error: (err) => {
         if (err.status === 409) {
-          this.errorMessage.set('שם המשתמש כבר תפוס');
+          this.errorMessage.set('Username is already taken');
         } else {
-          this.errorMessage.set('שגיאה בהרשמה, נסי שוב');
+          this.errorMessage.set('Sign up failed, please try again');
         }
       },
     });

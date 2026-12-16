@@ -1,1 +1,112 @@
-<p>trip-details works!</p>
+<!-- עמוד פרטי טיול -->
+<div class="page">
+  <a class="back" routerLink="/all-trips">← Back to all trips</a>
+
+  @let t = trip();
+
+  @if (!t) {
+    <!-- עוד לא נטען, או שהטיול לא נמצא -->
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    } @else {
+      <p class="loading">Loading...</p>
+    }
+  } @else {
+    <!-- באנר: תמונה רחבה, ועליה שם הטיול -->
+    <div class="banner">
+      <img [src]="image()" [alt]="t.name" />
+      <div class="banner-text">
+        <span class="chip">📍 {{ t.destination }}</span>
+        <h1>{{ t.name }}</h1>
+        <p>📅 {{ t.date | date: 'EEEE, MMMM d, y' }}</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- צד אחד: על הטיול -->
+      <div class="info">
+        <h2>About the trip</h2>
+
+        @if (t.description) {
+          <p class="description">{{ t.description }}</p>
+        }
+
+        @if (t.tags.length) {
+          <div class="tags">
+            @for (tag of t.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+        }
+
+        <!-- מספרים: נרשמים, מקומות ותאריך -->
+        <div class="stats">
+          <div class="stat">
+            <span class="icon">👥</span>
+            <span class="num">{{ t.registeredCount }}<small>/{{ t.maxPeople }}</small></span>
+            <span class="lbl">Registered</span>
+          </div>
+          <div class="stat">
+            <span class="icon">🎟️</span>
+            <span class="num" [class.zero]="t.availableSeats <= 0">{{ t.availableSeats }}</span>
+            <span class="lbl">Spots left</span>
+          </div>
+          <div class="stat">
+            <span class="icon">📅</span>
+            <span class="num">{{ t.date | date: 'MMM d' }}</span>
+            <span class="lbl">Departure</span>
+          </div>
+        </div>
+
+        <!-- כמה מהמקומות כבר תפוסים -->
+        <div class="progress">
+          <div class="bar" [style.width.%]="(t.registeredCount / t.maxPeople) * 100"></div>
+        </div>
+        <p class="progress-lbl">{{ t.registeredCount }} of {{ t.maxPeople }} spots booked</p>
+      </div>
+
+      <!-- צד שני: קופסת ההרשמה -->
+      <aside class="booking-box">
+        <p class="price">₪{{ t.price }} <small>/ person</small></p>
+
+        @if (myBooking(); as b) {
+          <!-- כבר רשומה: מציגים את ההזמנה וכפתור ביטול -->
+          <div class="booked">
+            <strong>✅ You're booked!</strong>
+            <span>{{ b.people }} travelers · Total ₪{{ b.totalPrice }}</span>
+          </div>
+          @if (!t.isPast) {
+            <button type="button" class="delete" [disabled]="sending()" (click)="cancel()">
+              Cancel booking
+            </button>
+          }
+        } @else if (t.isPast) {
+          <p class="notice">This trip has already taken place, booking is closed</p>
+        } @else if (t.availableSeats <= 0) {
+          <p class="notice">This trip is fully booked</p>
+        } @else {
+          <!-- טופס הרשמה -->
+          <label for="people">How many travelers? (1-10)</label>
+          <input id="people" type="number" min="1" max="10" [formControl]="people" />
+          @if (people.valid) {
+            <div class="total">
+              <span>Total to pay</span>
+              <strong>₪{{ totalPrice() }}</strong>
+            </div>
+          }
+          <button type="button" class="primary" [disabled]="sending()" (click)="register()">
+            {{ sending() ? 'Booking...' : 'Book this trip' }}
+          </button>
+        }
+
+        <!-- הודעות -->
+        @if (successMessage()) {
+          <p class="success">{{ successMessage() }}</p>
+        }
+        @if (errorMessage()) {
+          <p class="error">{{ errorMessage() }}</p>
+        }
+      </aside>
+    </div>
+  }
+</div>

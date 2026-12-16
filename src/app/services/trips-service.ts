@@ -20,6 +20,8 @@ export class TripsService {
     if (filters.maxPrice != null) params = params.set('maxPrice', filters.maxPrice);
     if (filters.fromDate) params = params.set('fromDate', filters.fromDate);
     if (filters.toDate) params = params.set('toDate', filters.toDate);
+    // כל תגית נשלחת בנפרד: ?tags=Nature&tags=City
+    for (const tag of filters.tags ?? []) params = params.append('tags', tag);
     if (filters.sortBy) params = params.set('sortBy', filters.sortBy);
     if (filters.sortDir) params = params.set('sortDir', filters.sortDir);
 

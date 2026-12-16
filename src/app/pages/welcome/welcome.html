@@ -1,13 +1,37 @@
 <!-- עמוד פתיחה -->
 @let user = auth.currentUser();
 
-<div class="page welcome">
-  <h1>שלום, {{ user?.name }} 👋</h1>
-  <p>כאן אפשר למצוא טיולים, להירשם אליהם ולנהל את ההזמנות שלך.</p>
+<div class="page">
+  <!-- באנר גדול עם תמונה -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">👋 Welcome back, {{ user?.name }}</span>
+      <h1>Your next adventure<br />starts <span class="grad">here.</span></h1>
+      <p class="sub">Find a trip, book it, and manage all your bookings in one place.</p>
 
-  <!-- קיצורי דרך -->
-  <div class="actions">
-    <a class="btn" routerLink="/all-trips">לכל הטיולים</a>
-    <a class="secondary" routerLink="/my-trips">להזמנות שלי</a>
-  </div>
+      <div class="actions">
+        <a class="btn" routerLink="/all-trips">Explore trips →</a>
+        <a class="glass" routerLink="/my-trips">My bookings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- היציאות הקרובות -->
+  @if (upcoming().length > 0) {
+    <section class="upcoming">
+      <div class="head">
+        <div>
+          <p class="kicker">Coming up</p>
+          <h2 class="section-title">Upcoming departures</h2>
+        </div>
+        <a class="more-link" routerLink="/all-trips">View all trips →</a>
+      </div>
+
+      <div class="trips-grid">
+        @for (trip of upcoming(); track trip.id) {
+          <app-trip-card [trip]="trip" />
+        }
+      </div>
+    </section>
+  }
 </div>

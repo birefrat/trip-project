@@ -1,1 +1,62 @@
-<p>my-trips works!</p>
+<!-- עמוד הטיולים שלי -->
+<div class="page">
+  <div class="page-head">
+    <p class="kicker">Your bookings</p>
+    <h1 class="section-title">My Trips</h1>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (items().length === 0) {
+    <!-- אין הזמנות פעילות בכלל -->
+    <div class="empty">
+      <span class="empty-icon">🧳</span>
+      <p>You haven't booked any trips yet</p>
+      <a class="btn" routerLink="/all-trips">Find a trip →</a>
+    </div>
+  } @else {
+    <!-- סיכום: שלושה כרטיסי מספרים -->
+    <div class="summary">
+      <div class="sum-card">
+        <span class="num">{{ filteredItems().length }}</span>
+        <span class="lbl">Trips booked</span>
+      </div>
+      <div class="sum-card">
+        <span class="num">{{ totalPeople() }}</span>
+        <span class="lbl">Travelers</span>
+      </div>
+      <div class="sum-card highlight">
+        <span class="num">₪{{ totalPrice() }}</span>
+        <span class="lbl">Total</span>
+      </div>
+    </div>
+
+    <!-- אותו רכיב סינון כמו בכל הטיולים, אבל הסינון נעשה בעמוד -->
+    <app-trip-filters (search)="applyFilters($event)" />
+
+    <div class="trips-grid">
+      @for (item of filteredItems(); track item.booking.id) {
+        <div class="my-trip">
+          <!-- אותו כרטיס טיול כמו בכל הטיולים -->
+          <app-trip-card [trip]="item.trip" />
+
+          <!-- פרטי ההזמנה שלי -->
+          <div class="booking-info">
+            <span>👥 {{ item.booking.people }} travelers · <strong>₪{{ item.booking.totalPrice }}</strong></span>
+            @if (!item.trip.isPast) {
+              <button type="button" class="cancel" (click)="cancel(item.booking)">Cancel</button>
+            } @else {
+              <span class="past">Trip ended</span>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="muted">No trips match the filter</p>
+      }
+    </div>
+  }
+</div>

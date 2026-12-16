@@ -1,10 +1,11 @@
 import { Component, inject, effect } from '@angular/core';
 import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
+import { Logo } from '../../components/logo/logo';
 
 // המעטפת של האתר: פס עליון קבוע, ומתחתיו העמוד שנבחר (router-outlet)
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',

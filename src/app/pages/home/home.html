@@ -1,27 +1,51 @@
 <!-- פס עליון: מוצג בכל העמודים הפנימיים -->
 <header class="topbar">
-  <a class="logo" routerLink="/home">🧭 Trip Planner</a>
+  <div class="topbar-inner">
+    <a class="logo-link" routerLink="/home"><app-logo /></a>
 
-  <!-- הכפתורים. routerLinkActive מדגיש את העמוד הנוכחי -->
-  <nav>
-    <a routerLink="/all-trips" routerLinkActive="active">כל הטיולים</a>
-    <a routerLink="/my-trips" routerLinkActive="active">הטיולים שלי</a>
-    <button type="button" (click)="logout()">יציאה</button>
-  </nav>
+    <!-- הקישורים. routerLinkActive מדגיש את העמוד הנוכחי -->
+    <nav>
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/all-trips" routerLinkActive="active">All Trips</a>
+      <a routerLink="/my-trips" routerLinkActive="active">My Trips</a>
+    </nav>
 
-  <!-- שם המשתמשת המחוברת. @let שומר את הערך במשתנה בתוך ה-HTML -->
-  @let user = auth.currentUser();
-  @if (user) {
-    <span class="user">
-      שלום, {{ user.name }}
-      @if (auth.isAdmin()) {
-        <span class="badge">אדמינית</span>
+    <!-- המשתמשת המחוברת. @let שומר את הערך במשתנה בתוך ה-HTML -->
+    @let user = auth.currentUser();
+    <div class="user-area">
+      @if (user) {
+        <div class="user">
+          <!-- עיגול עם האות הראשונה של השם -->
+          <span class="avatar">{{ user.name.charAt(0).toUpperCase() }}</span>
+          <span class="user-text">
+            <strong>{{ user.name }}</strong>
+            <small>{{ auth.isAdmin() ? 'Admin' : 'Traveler' }}</small>
+          </span>
+        </div>
       }
-    </span>
-  }
+      <button type="button" class="logout" (click)="logout()">Log out</button>
+    </div>
+  </div>
 </header>
 
 <!-- כאן מתחלפים העמודים: welcome, all-trips, my-trips... -->
 <main>
   <router-outlet />
 </main>
+
+<!-- פס תחתון -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="about">
+      <app-logo [light]="true" />
+      <p>Find a trip, book it, and manage all your bookings in one place.</p>
+    </div>
+    <div class="links">
+      <h4>Explore</h4>
+      <a routerLink="/home">Home</a>
+      <a routerLink="/all-trips">All Trips</a>
+      <a routerLink="/my-trips">My Trips</a>
+    </div>
+  </div>
+  <p class="copy">© All rights reserved</p>
+</footer>

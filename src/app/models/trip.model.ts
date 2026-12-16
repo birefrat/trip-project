@@ -42,6 +42,7 @@ export interface TripFilters {
   maxPrice?: number | null;
   fromDate?: string;
   toDate?: string;
+  tags?: string[];   // שמות תגיות - טיול שיש לו לפחות אחת מהן
   sortBy?: string;   // 'date' או 'price'
   sortDir?: string;  // 'asc' או 'desc'
 } 

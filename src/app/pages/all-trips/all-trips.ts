@@ -44,7 +44,7 @@ export class AllTrips {
         this.totalCount.set(result.totalCount);
       },
       error: () => {
-        this.errorMessage.set('לא הצלחנו לטעון את הטיולים');
+        this.errorMessage.set('Could not load trips');
       },
     });
   }

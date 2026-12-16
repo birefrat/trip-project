@@ -1,50 +1,78 @@
 .form-box {
-  background: #fff;
-  max-width: 560px;
+  background: var(--surface);
+  max-width: 680px;
   margin: 0 auto;
-  padding: 28px;
-  border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 36px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 .form-box h1 {
-  margin-top: 0;
-  color: var(--main);
+  margin: 0 0 24px;
+  font-size: 32px;
 }
 form {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+form > label {
+  margin-top: 10px;
+}
 /* תאריך, מחיר ומקומות זה ליד זה */
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 .row > div {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  margin-top: 10px;
 }
+
+/* תגיות - "צ'יפים" שנצבעים כשבוחרים אותם */
 .tags {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 .tag-option {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  background: var(--light);
-  padding: 6px 10px;
-  border-radius: 20px;
-  color: var(--main);
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 16px;
+  background: #f1f3f9;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.tag-option:has(input:checked) {
+  background: var(--ink);
+  color: #fff;
 }
 .tag-option input {
   width: auto;
+  min-height: 0;
+  accent-color: var(--brand);
 }
+
 .form-actions {
   display: flex;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 22px;
+}
+.form-box > p a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+.form-box > p a:hover {
+  color: var(--ink);
 }

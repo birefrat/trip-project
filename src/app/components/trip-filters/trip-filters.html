@@ -1,42 +1,52 @@
 <!-- טופס סינון ומיון -->
 <form class="filters" [formGroup]="filtersForm" (ngSubmit)="onSearch()">
 
-  <label>יעד
-    <input type="text" formControlName="destination" placeholder="למשל Israel" />
+  <label>Destination
+    <input type="text" formControlName="destination" placeholder="e.g. Israel" />
   </label>
 
-  <label>ממחיר
+  <label>Min price
     <input type="number" formControlName="minPrice" />
   </label>
 
-  <label>עד מחיר
+  <label>Max price
     <input type="number" formControlName="maxPrice" />
   </label>
 
-  <label>מתאריך
+  <label>From date
     <input type="date" formControlName="fromDate" />
   </label>
 
-  <label>עד תאריך
+  <label>To date
     <input type="date" formControlName="toDate" />
   </label>
 
-  <label>מיון לפי
+  <label>Sort by
     <select formControlName="sortBy">
-      <option value="date">תאריך</option>
-      <option value="price">מחיר</option>
+      <option value="date">Date</option>
+      <option value="price">Price</option>
     </select>
   </label>
 
-  <label>כיוון
+  <label>Order
     <select formControlName="sortDir">
-      <option value="asc">עולה</option>
-      <option value="desc">יורד</option>
+      <option value="asc">Ascending</option>
+      <option value="desc">Descending</option>
     </select>
   </label>
 
-  <button type="submit" class="primary">חיפוש</button>
-  <button type="button" class="secondary" (click)="onClear()">ניקוי</button>
+  <button type="submit" class="primary">Search</button>
+  <button type="button" class="secondary" (click)="onClear()">Clear</button>
+
+  <!-- תגיות: לחיצה מסמנת/מורידה ומחפשת מיד -->
+  <div class="tag-row">
+    <span class="tag-title">Tags:</span>
+    @for (tag of allTags; track tag) {
+      <button type="button" class="chip" [class.on]="isTagSelected(tag)" (click)="toggleTag(tag)">
+        {{ tag }}
+      </button>
+    }
+  </div>
 </form>
 
 @if (errorMessage()) {

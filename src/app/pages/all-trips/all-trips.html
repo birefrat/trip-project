@@ -3,12 +3,15 @@
 
   <!-- כותרת + כפתור הוספה לאדמינית -->
   <div class="page-head">
-    <h1>כל הטיולים</h1>
+    <div>
+      <p class="kicker">Explore</p>
+      <h1 class="section-title">All Trips</h1>
+      <p class="count">{{ totalCount() }} trips found</p>
+    </div>
     @if (auth.isAdmin()) {
-      <a class="btn" routerLink="/add-trip">➕ הוספת טיול</a>
+      <a class="btn" routerLink="/add-trip">＋ Add trip</a>
     }
   </div>
-  <p class="count">נמצאו {{ totalCount() }} טיולים</p>
 
   <!-- הודעת שגיאה -->
   @if (errorMessage()) {
@@ -23,14 +26,17 @@
     @for (trip of trips(); track trip.id) {
       <app-trip-card [trip]="trip" />
     } @empty {
-      <p>אין טיולים להצגה</p>
+      <div class="empty">
+        <span>🧭</span>
+        <p>No trips to show</p>
+      </div>
     }
   </div>
 
   <!-- טען עוד: מופיע רק אם יש עוד עמודים -->
   @if (hasMore()) {
     <div class="load-more">
-      <button class="primary" (click)="loadMore()">טען עוד</button>
+      <button class="secondary" (click)="loadMore()">Load more</button>
     </div>
   }
 </div>

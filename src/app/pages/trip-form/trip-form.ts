@@ -47,7 +47,7 @@ export class TripFormPage {
       this.tripId.set(Number(id));
       this.tripsService.getTripById(Number(id)).subscribe({
         next: (trip: Trip) => this.fillForm(trip),
-        error: () => this.errorMessage.set('הטיול לא נמצא'),
+        error: () => this.errorMessage.set('Trip not found'),
       });
     }
   }
@@ -88,13 +88,13 @@ export class TripFormPage {
 
     if (this.tripForm.invalid) {
       this.tripForm.markAllAsTouched();
-      this.errorMessage.set('יש למלא את כל השדות כראוי');
+      this.errorMessage.set('Please fill in all fields correctly');
       return;
     }
 
     const user = this.auth.currentUser();
     if (!user) {
-      this.errorMessage.set('צריך להתחבר קודם');
+      this.errorMessage.set('Please sign in first');
       return;
     }
 
@@ -128,7 +128,7 @@ export class TripFormPage {
     const user = this.auth.currentUser();
     if (!id || !user) return;
 
-    if (!confirm('למחוק את הטיול?')) return;
+    if (!confirm('Delete this trip?')) return;
 
     this.tripsService.deleteTrip(id, user.id).subscribe({
       next: () => this.router.navigate(['/all-trips']),
@@ -139,15 +139,15 @@ export class TripFormPage {
   // הודעה לפי קוד השגיאה מהשרת
   showServerError(status: number) {
     if (status === 403) {
-      this.errorMessage.set('רק אדמינית יכולה לנהל טיולים');
+      this.errorMessage.set('Only an admin can manage trips');
     } else if (status === 409) {
-      this.errorMessage.set('אי אפשר לערוך או למחוק טיול שיש לו נרשמים');
+      this.errorMessage.set('Cannot edit or delete a trip that has bookings');
     } else if (status === 400) {
-      this.errorMessage.set('הנתונים לא תקינים');
+      this.errorMessage.set('Invalid data');
     } else if (status === 404) {
-      this.errorMessage.set('הטיול לא נמצא');
+      this.errorMessage.set('Trip not found');
     } else {
-      this.errorMessage.set('שגיאה, נסי שוב');
+      this.errorMessage.set('Something went wrong, please try again');
     }
   }
 }

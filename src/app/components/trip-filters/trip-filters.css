@@ -1,17 +1,82 @@
+/* קופסת סינון לבנה, בטבלה של עמודות */
 .filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr) repeat(2, 1fr) auto auto;
   gap: 12px;
-  align-items: flex-end;
-  background: #fff;
-  padding: 16px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  align-items: end;
+  background: var(--surface);
+  padding: 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 .filters label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
-  min-width: 120px;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.filters input,
+.filters select {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.filters button {
+  min-height: 46px;
+}
+
+/* שורת התגיות - לכל הרוחב */
+.tag-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.tag-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-inline-end: 4px;
+}
+.filters .chip {
+  min-height: 34px;
+  padding: 6px 16px;
+  background: #f1f3f9;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.filters .chip:hover {
+  background: #e7eaf3;
+}
+/* תגית מסומנת */
+.filters .chip.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
 }

@@ -1,0 +1,130 @@
+.page-head {
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--brand);
+}
+.muted {
+  color: var(--muted);
+}
+
+/* שלושת כרטיסי הסיכום */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.sum-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+.sum-card .num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.sum-card .lbl {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sum-card.highlight {
+  background: var(--brand-grad);
+  border-color: transparent;
+  color: #fff;
+}
+.sum-card.highlight .lbl {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 28px 0;
+}
+
+/* כרטיס + פס ההזמנה שמתחתיו */
+.my-trip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.my-trip app-trip-card {
+  flex: 1;
+}
+.booking-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 10px 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.cancel {
+  background: #fff1f2;
+  color: var(--danger);
+  border: 1px solid #fecdd3;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.cancel:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+.past {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* אין הזמנות */
+.empty {
+  text-align: center;
+  padding: 72px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-xl);
+}
+.empty-icon {
+  font-size: 48px;
+}
+.empty p {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 12px 0 24px;
+}
+
+@media (max-width: 1000px) {
+  .trips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .trips-grid,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}

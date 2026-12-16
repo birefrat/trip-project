@@ -1,14 +1,14 @@
 <!-- עמוד התחברות -->
 <div class="auth-wrap">
   <div class="auth-box">
-    <h1>🧭 Trip Planner</h1>
-    <p class="sub">התחברות לחשבון</p>
+    <h1><app-logo /></h1>
+    <p class="sub">Sign in to your account</p>
 
     <!-- formRoot מחבר את הטופס ל-<form>: בלחיצה על submit הוא מסמן הכל כ"נגעו" ומריץ את ה-action -->
     <form [formRoot]="loginForm">
 
       <!-- שם משתמש -->
-      <label>שם משתמש</label>
+      <label>Username</label>
       <input type="text" [formField]="loginForm.username" />
       @if (loginForm.username().touched()) {
         @for (error of loginForm.username().errors(); track error.kind) {
@@ -17,7 +17,7 @@
       }
 
       <!-- סיסמה -->
-      <label>סיסמה</label>
+      <label>Password</label>
       <input type="password" [formField]="loginForm.password" />
       @if (loginForm.password().touched()) {
         @for (error of loginForm.password().errors(); track error.kind) {
@@ -32,10 +32,10 @@
 
       <!-- הכפתור נעול בזמן שמחכים לשרת -->
       <button type="submit" class="primary" [disabled]="loginForm().submitting()">
-        {{ loginForm().submitting() ? 'מתחברת...' : 'התחברות' }}
+        {{ loginForm().submitting() ? 'Signing in...' : 'Sign in' }}
       </button>
     </form>
 
-    <p class="bottom">עוד אין לך חשבון? <a routerLink="/register">להרשמה</a></p>
+    <p class="bottom">Don't have an account? <a routerLink="/register">Sign up</a></p>
   </div>
 </div>

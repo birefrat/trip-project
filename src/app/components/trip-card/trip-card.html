@@ -1,39 +1,48 @@
 <!-- כרטיס טיול -->
-<div class="trip-card">
+<article class="trip-card">
 
-  <!-- תמונה, ואם אין - ריבוע צבעוני -->
-  @if (trip().imageUrl) {
-    <img [src]="trip().imageUrl" [alt]="trip().name" />
-  } @else {
-    <div class="no-img">🧭</div>
-  }
+  <!-- התמונה, ועליה תווית מצב ומחיר -->
+  <a class="image" [routerLink]="['/trip-details', trip().id]">
+    <img [src]="image()" [alt]="trip().name" loading="lazy" />
 
-  <div class="body">
-    <h3>{{ trip().name }}</h3>
-    <p>📍 {{ trip().destination }}</p>
-    <p>📅 {{ trip().date | date: 'dd/MM/yyyy' }}</p>
-
-    <!-- התגיות -->
-    <div class="tags">
-      @for (tag of trip().tags; track tag) {
-        <span class="tag">{{ tag }}</span>
-      }
-    </div>
-
-    @if (trip().availableSeats > 0) {
-      <span class="seats">נשארו {{ trip().availableSeats }} מקומות</span>
-    } @else {
-      <span class="full">הטיול מלא</span>
+    @if (trip().isPast) {
+      <span class="status past">Trip ended</span>
+    } @else if (trip().availableSeats <= 0) {
+      <span class="status full">Fully booked</span>
+    } @else if (trip().availableSeats <= 5) {
+      <span class="status last">🔥 {{ trip().availableSeats }} spots left</span>
     }
 
-    <div class="price">{{ trip().price }} ₪</div>
+    <span class="price">₪{{ trip().price }}<small>/person</small></span>
+  </a>
 
-    <!-- קישורים -->
+  <div class="body">
+    <p class="destination">📍 {{ trip().destination }}</p>
+    <h3>
+      <a [routerLink]="['/trip-details', trip().id]">{{ trip().name }}</a>
+    </h3>
+
+    <p class="meta">
+      <span>📅 {{ trip().date | date: 'MMM d, y' }}</span>
+      @if (!trip().isPast && trip().availableSeats > 0) {
+        <span>👥 {{ trip().availableSeats }} of {{ trip().maxPeople }} left</span>
+      }
+    </p>
+
+    <!-- התגיות -->
+    @if (trip().tags.length) {
+      <div class="tags">
+        @for (tag of trip().tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+    }
+
     <div class="card-actions">
-      <a [routerLink]="['/trip-details', trip().id]">לפרטים ←</a>
+      <a class="details" [routerLink]="['/trip-details', trip().id]">View details <span>→</span></a>
       @if (auth.isAdmin()) {
-        <a [routerLink]="['/edit-trip', trip().id]">✏️ עריכה</a>
+        <a class="edit" [routerLink]="['/edit-trip', trip().id]" title="Edit trip">✏️ Edit</a>
       }
     </div>
   </div>
-</div>
+</article>

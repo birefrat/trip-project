@@ -1,75 +1,156 @@
+:host {
+  display: block;
+}
+
+/* כרטיס לבן, פינות עגולות, צל רך. עולה קצת כשעוברים עליו */
 .trip-card {
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
-  transition: 0.2s;
   display: flex;
   flex-direction: column;
   height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
 }
-/* קופץ קצת כשעוברים עם העכבר */
 .trip-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow);
 }
-.trip-card img,
-.no-img {
+
+/* ===== התמונה - בתוך הכרטיס, עם פינות משלה ===== */
+.image {
+  position: relative;
+  display: block;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.image img {
   width: 100%;
-  height: 140px;
+  aspect-ratio: 16 / 11;
   object-fit: cover;
+  display: block;
+  background: #e9ecf3;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.no-img {
-  background: var(--light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 48px;
+.trip-card:hover .image img {
+  transform: scale(1.06);
 }
+
+/* תוויות "זכוכית" על התמונה */
+.status,
+.price {
+  position: absolute;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status {
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+}
+.status.last {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--brand-2);
+}
+.status.full {
+  background: rgba(225, 29, 72, 0.9);
+  color: #fff;
+}
+.status.past {
+  background: rgba(15, 23, 42, 0.65);
+  color: #fff;
+}
+.price {
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+.price small {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ===== הטקסט ===== */
 .body {
-  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  padding: 14px 8px 6px;
   flex: 1;
 }
-h3 {
-  margin: 0 0 4px;
-  color: var(--main);
-}
-p {
+.destination {
   margin: 0;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
-  font-size: 14px;
+}
+h3 {
+  margin: 0;
+  font-size: 20px;
+}
+h3 a {
+  text-decoration: none;
+}
+h3 a:hover {
+  color: var(--brand);
+}
+.meta {
+  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  color: var(--muted);
 }
 .tags {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  margin: 6px 0;
+  margin-top: 4px;
 }
-.seats {
-  font-size: 13px;
-  color: var(--main);
-  font-weight: 600;
-}
-.full {
-  color: var(--danger);
-  font-weight: 600;
-  font-size: 13px;
-}
-.price {
-  font-size: 20px;
-  font-weight: 700;
-  margin-top: 6px;
-}
+
 .card-actions {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 14px;
 }
-.card-actions a {
+.details {
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  color: var(--brand);
+}
+.details span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.details:hover span {
+  transform: translateX(4px);
+}
+.edit {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.edit:hover {
+  color: var(--ink);
+  border-color: var(--ink);
 }

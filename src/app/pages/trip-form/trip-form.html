@@ -1,55 +1,55 @@
 <!-- טופס הוספה / עריכה של טיול -->
 <div class="page">
   <div class="form-box">
-    <h1>{{ tripId() ? 'עריכת טיול' : 'הוספת טיול' }}</h1>
+    <h1 class="section-title">{{ tripId() ? 'Edit trip' : 'Add trip' }}</h1>
 
     <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
 
-      <label>שם הטיול</label>
+      <label>Trip name</label>
       <input type="text" formControlName="name" />
       @if (tripForm.controls.name.touched && tripForm.controls.name.invalid) {
-        <p class="error">חובה למלא שם</p>
+        <p class="error">Name is required</p>
       }
 
-      <label>יעד</label>
+      <label>Destination</label>
       <input type="text" formControlName="destination" />
       @if (tripForm.controls.destination.touched && tripForm.controls.destination.invalid) {
-        <p class="error">חובה למלא יעד</p>
+        <p class="error">Destination is required</p>
       }
 
       <!-- תאריך, מחיר ומקומות - בשורה אחת -->
       <div class="row">
         <div>
-          <label>תאריך</label>
+          <label>Date</label>
           <input type="date" formControlName="date" />
           @if (tripForm.controls.date.touched && tripForm.controls.date.invalid) {
-            <p class="error">חובה לבחור תאריך</p>
+            <p class="error">Please choose a date</p>
           }
         </div>
         <div>
-          <label>מחיר</label>
+          <label>Price</label>
           <input type="number" formControlName="price" />
           @if (tripForm.controls.price.touched && tripForm.controls.price.invalid) {
-            <p class="error">בין 0 ל-100,000</p>
+            <p class="error">Between 0 and 100,000</p>
           }
         </div>
         <div>
-          <label>מקומות</label>
+          <label>Max people</label>
           <input type="number" formControlName="maxPeople" />
           @if (tripForm.controls.maxPeople.touched && tripForm.controls.maxPeople.invalid) {
-            <p class="error">בין 1 ל-500</p>
+            <p class="error">Between 1 and 500</p>
           }
         </div>
       </div>
 
-      <label>תיאור</label>
+      <label>Description</label>
       <textarea rows="3" formControlName="description"></textarea>
 
-      <label>קישור לתמונה</label>
+      <label>Image URL</label>
       <input type="text" formControlName="imageUrl" />
 
       <!-- תגיות -->
-      <label>תגיות</label>
+      <label>Tags</label>
       <div class="tags">
         @for (tag of allTags; track tag.id) {
           <label class="tag-option">
@@ -64,14 +64,14 @@
       }
 
       <div class="form-actions">
-        <button type="submit" class="primary">שמירה</button>
+        <button type="submit" class="primary">Save</button>
         <!-- מחיקה: רק בעריכה -->
         @if (tripId()) {
-          <button type="button" class="delete" (click)="onDelete()">מחיקת הטיול</button>
+          <button type="button" class="delete" (click)="onDelete()">Delete trip</button>
         }
       </div>
     </form>
 
-    <p><a routerLink="/all-trips">חזרה לכל הטיולים</a></p>
+    <p><a routerLink="/all-trips">← Back to all trips</a></p>
   </div>
 </div>
