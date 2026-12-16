@@ -1,3 +1,20 @@
+/* ===== גופנים מקומיים (public/fonts) - עובדים גם בלי אינטרנט ===== */
+/* שני הגופנים הם variable fonts: קובץ אחד מכסה את כל העוביים */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/sora-latin.woff2') format('woff2');
+}
+
 /* ===== צבעים, גופנים וצורות - משתנים שמשתמשים בהם בכל האתר ===== */
 /* סגנון מודרני: דיו כהה, מעבר צבעים כתום-ורוד, הרבה לבן ופינות עגולות */
 :root {
@@ -226,7 +243,7 @@ label {
   border-radius: var(--r-xl);
   background:
     linear-gradient(200deg, rgba(15, 23, 42, 0) 40%, rgba(15, 23, 42, 0.75) 100%),
-    url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=75&fm=jpg&fit=crop")
+    url("/images/photo-1469854523086-cc02fe5d8800-wide.jpg")
       center / cover,
     var(--ink);
 }

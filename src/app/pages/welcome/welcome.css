@@ -16,7 +16,7 @@
   /* שכבה כהה מעל התמונה, כדי שהטקסט הלבן ייקרא */
   background:
     linear-gradient(90deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.25) 60%, rgba(15, 23, 42, 0) 100%),
-    url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=75&fm=jpg&fit=crop")
+    url("/images/photo-1476514525535-07fb3b4ae5f1-wide.jpg")
       center / cover,
     var(--ink);
 }
