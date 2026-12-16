@@ -17,14 +17,14 @@ export class AuthService {
   // האם המשתמשת המחוברת היא אדמינית
   isAdmin = computed(() => this.currentUser()?.role === 'Admin');
 
-  // הרשמה: POST /users
+  // הרשמה: POST /auth/register
   register(name: string, email: string, password: string) {
-    return this.http.post<User>(`${API_URL}/users`, { name, email, password });
+    return this.http.post<User>(`${API_URL}/auth/register`, { name, email, password });
   }
 
-  // התחברות: POST /login
+  // התחברות: POST /auth/login
   login(name: string, password: string) {
-    return this.http.post<User>(`${API_URL}/login`, { name, password });
+    return this.http.post<User>(`${API_URL}/auth/login`, { name, password });
   }
 
   // שמירת המשתמשת אחרי התחברות מוצלחת

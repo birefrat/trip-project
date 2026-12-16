@@ -24,7 +24,7 @@
   <!-- הכרטיסים -->
   <div class="trips-grid">
     @for (trip of trips(); track trip.id) {
-      <app-trip-card [trip]="trip" />
+      <app-trip-card [trip]="trip" [adminActions]="true" (remove)="deleteTrip($event)" />
     } @empty {
       <div class="empty">
         <span>🧭</span>

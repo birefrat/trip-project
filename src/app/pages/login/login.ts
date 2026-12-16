@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../services/auth-service';
 import { Logo } from '../../components/logo/logo';
 
-// עמוד התחברות: שם משתמש וסיסמה, ושליחה לשרת (POST /login)
+// עמוד התחברות: שם משתמש וסיסמה, ושליחה לשרת (POST /auth/login)
 @Component({
   imports: [FormField, FormRoot, RouterLink, Logo],
   selector: 'app-login',

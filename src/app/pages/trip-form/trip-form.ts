@@ -128,7 +128,7 @@ export class TripFormPage {
     const user = this.auth.currentUser();
     if (!id || !user) return;
 
-    if (!confirm('Delete this trip?')) return;
+    if (!confirm('Are you sure? This trip will be deleted.')) return;
 
     this.tripsService.deleteTrip(id, user.id).subscribe({
       next: () => this.router.navigate(['/all-trips']),

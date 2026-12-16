@@ -5,7 +5,7 @@ import { AuthService } from '../../services/auth-service';
 import { Logo } from '../../components/logo/logo';
 import { User } from '../../models/user.model';
 
-// עמוד הרשמה: שם משתמש, אימייל, סיסמה ואימות סיסמה, ושליחה לשרת (POST /users)
+// עמוד הרשמה: שם משתמש, אימייל, סיסמה ואימות סיסמה, ושליחה לשרת (POST /auth/register)
 @Component({
   imports: [ReactiveFormsModule, RouterLink, Logo],
   selector: 'app-register',

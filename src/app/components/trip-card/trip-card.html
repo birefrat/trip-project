@@ -40,8 +40,19 @@
 
     <div class="card-actions">
       <a class="details" [routerLink]="['/trip-details', trip().id]">View details <span>→</span></a>
-      @if (auth.isAdmin()) {
-        <a class="edit" [routerLink]="['/edit-trip', trip().id]" title="Edit trip">✏️ Edit</a>
+
+      <!-- ניהול לאדמינית: עריכה ומחיקה רק אם עוד אין נרשמים -->
+      @if (showAdmin()) {
+        @if (canManage()) {
+          <span class="admin">
+            <a class="edit" [routerLink]="['/edit-trip', trip().id]">✏️ Edit</a>
+            <button type="button" class="remove" (click)="remove.emit(trip())">🗑 Delete</button>
+          </span>
+        } @else {
+          <span class="locked" title="A trip with registered users can't be edited or deleted">
+            🔒 Has bookings
+          </span>
+        }
       }
     </div>
   </div>

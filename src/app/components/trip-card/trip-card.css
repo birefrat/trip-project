@@ -141,16 +141,35 @@ h3 a:hover {
 .details:hover span {
   transform: translateX(4px);
 }
-.edit {
+.admin {
+  display: flex;
+  gap: 6px;
+}
+.edit,
+.remove {
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   color: var(--muted);
+  background: transparent;
   padding: 5px 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
+  cursor: pointer;
 }
 .edit:hover {
   color: var(--ink);
   border-color: var(--ink);
+}
+.remove:hover {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.locked {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: help;
 }
