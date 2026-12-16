@@ -1,12 +1,26 @@
 import { Component, signal, inject } from '@angular/core';
-import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { form, required, min, max, FormField, FormRoot } from '@angular/forms/signals';
+import { firstValueFrom } from 'rxjs';
 import { TripsService } from '../../services/trips-service';
 import { AuthService } from '../../services/auth-service';
 import { Trip, TripForm } from '../../models/trip.model';
 
+// ערכי הטופס. price ו-maxPeople הם null כשהשדה ריק
+interface TripFormModel {
+  name: string;
+  destination: string;
+  date: string;
+  price: number | null;
+  maxPeople: number | null;
+  description: string;
+  imageUrl: string;
+  tagIds: number[];
+}
+
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [FormField, FormRoot, RouterLink],
   selector: 'app-trip-form',
   styleUrl: './trip-form.css',
   templateUrl: './trip-form.html',
@@ -26,19 +40,77 @@ export class TripFormPage {
   ];
 
   tripId = signal<number | null>(null); // null = הוספה, מספר = עריכה
-  errorMessage = signal('');
+  errorMessage = signal('');             // שגיאה כללית (מחיקה, טעינה, טופס לא תקין)
 
-  // הטופס, עם אותם חוקים כמו TripDto בשרת
-  tripForm = new FormGroup({
-    name: new FormControl('', [Validators.required]),
-    destination: new FormControl('', [Validators.required]),
-    date: new FormControl('', [Validators.required]),
-    price: new FormControl<number | null>(null, [Validators.required, Validators.min(0), Validators.max(100000)]),
-    maxPeople: new FormControl<number | null>(null, [Validators.required, Validators.min(1), Validators.max(500)]),
-    description: new FormControl(''),
-    imageUrl: new FormControl(''),
-    tagIds: new FormControl<number[]>([]),
+  // המודל: signal רגיל שמחזיק את ערכי הטופס
+  protected readonly tripModel = signal<TripFormModel>({
+    name: '',
+    destination: '',
+    date: '',
+    price: null,
+    maxPeople: null,
+    description: '',
+    imageUrl: '',
+    tagIds: [],
   });
+
+  // הטופס (Signal Forms), עם אותם חוקים כמו TripDto בשרת
+  protected readonly tripForm = form(
+    this.tripModel,
+    (path) => {
+      required(path.name, { message: 'Name is required' });
+      required(path.destination, { message: 'Destination is required' });
+      required(path.date, { message: 'Please choose a date' });
+
+      required(path.price, { message: 'Price is required' });
+      min(path.price, 0, { message: 'Between 0 and 100,000' });
+      max(path.price, 100000, { message: 'Between 0 and 100,000' });
+
+      required(path.maxPeople, { message: 'Max people is required' });
+      min(path.maxPeople, 1, { message: 'Between 1 and 500' });
+      max(path.maxPeople, 500, { message: 'Between 1 and 500' });
+    },
+    {
+      submission: {
+        // השליחה: רצה רק אם הטופס תקין
+        action: async () => {
+          this.errorMessage.set('');
+          const user = this.auth.currentUser();
+          if (!user) {
+            return { kind: 'server', message: 'Please sign in first' };
+          }
+
+          const v = this.tripModel();
+          const trip: TripForm = {
+            name: v.name,
+            destination: v.destination,
+            date: v.date,
+            price: v.price!, // הוולידציה כבר בדקה שהם לא ריקים
+            maxPeople: v.maxPeople!,
+            description: v.description,
+            imageUrl: v.imageUrl,
+            tagIds: v.tagIds,
+          };
+
+          // עריכה או הוספה - לפי האם יש id
+          const id = this.tripId();
+          const request = id
+            ? this.tripsService.updateTrip(id, user.id, trip)
+            : this.tripsService.createTrip(user.id, trip);
+
+          try {
+            await firstValueFrom(request);
+            await this.router.navigate(['/all-trips']);
+            return undefined; // אין שגיאות
+          } catch (err) {
+            return { kind: 'server', message: this.serverErrorMessage((err as HttpErrorResponse).status) };
+          }
+        },
+        // לחיצה על שמירה כשהטופס לא תקין
+        onInvalid: () => this.errorMessage.set('Please fill in all fields correctly'),
+      },
+    },
+  );
 
   // כשהעמוד נפתח: אם יש id בכתובת - זו עריכה, וטוענים את הטיול
   ngOnInit() {
@@ -52,16 +124,16 @@ export class TripFormPage {
     }
   }
 
-  // ממלאים את הטופס בפרטי הטיול הקיים
+  // ממלאים את הטופס בפרטי הטיול הקיים (פשוט מעדכנים את המודל)
   fillForm(trip: Trip) {
-    this.tripForm.patchValue({
+    this.tripModel.set({
       name: trip.name,
       destination: trip.destination,
       date: trip.date.substring(0, 10), // רק התאריך, בלי השעה
       price: trip.price,
       maxPeople: trip.maxPeople,
-      description: trip.description,
-      imageUrl: trip.imageUrl,
+      description: trip.description ?? '',
+      imageUrl: trip.imageUrl ?? '',
       // השרת מחזיר שמות תגיות - הופכים אותם למספרים
       tagIds: this.allTags.filter((t) => trip.tags.includes(t.name)).map((t) => t.id),
     });
@@ -69,57 +141,14 @@ export class TripFormPage {
 
   // האם התגית מסומנת?
   isTagSelected(tagId: number) {
-    return this.tripForm.value.tagIds!.includes(tagId);
+    return this.tripForm.tagIds().value().includes(tagId);
   }
 
   // לחיצה על תגית: מסמנים או מורידים סימון
   toggleTag(tagId: number) {
-    const current = this.tripForm.value.tagIds!;
-    if (current.includes(tagId)) {
-      this.tripForm.patchValue({ tagIds: current.filter((id) => id !== tagId) });
-    } else {
-      this.tripForm.patchValue({ tagIds: [...current, tagId] });
-    }
-  }
-
-  // לחיצה על "שמירה"
-  onSubmit() {
-    this.errorMessage.set('');
-
-    if (this.tripForm.invalid) {
-      this.tripForm.markAllAsTouched();
-      this.errorMessage.set('Please fill in all fields correctly');
-      return;
-    }
-
-    const user = this.auth.currentUser();
-    if (!user) {
-      this.errorMessage.set('Please sign in first');
-      return;
-    }
-
-    const v = this.tripForm.value;
-    const trip: TripForm = {
-      name: v.name!,
-      destination: v.destination!,
-      date: v.date!,
-      price: v.price!,
-      maxPeople: v.maxPeople!,
-      description: v.description ?? '',
-      imageUrl: v.imageUrl ?? '',
-      tagIds: v.tagIds ?? [],
-    };
-
-    const id = this.tripId();
-    // עריכה או הוספה - לפי האם יש id
-    const request = id
-      ? this.tripsService.updateTrip(id, user.id, trip)
-      : this.tripsService.createTrip(user.id, trip);
-
-    request.subscribe({
-      next: () => this.router.navigate(['/all-trips']),
-      error: (err) => this.showServerError(err.status),
-    });
+    this.tripForm.tagIds().value.update((ids) =>
+      ids.includes(tagId) ? ids.filter((id) => id !== tagId) : [...ids, tagId],
+    );
   }
 
   // לחיצה על "מחיקה"
@@ -130,24 +159,19 @@ export class TripFormPage {
 
     if (!confirm('Are you sure? This trip will be deleted.')) return;
 
+    this.errorMessage.set('');
     this.tripsService.deleteTrip(id, user.id).subscribe({
       next: () => this.router.navigate(['/all-trips']),
-      error: (err) => this.showServerError(err.status),
+      error: (err) => this.errorMessage.set(this.serverErrorMessage(err.status)),
     });
   }
 
   // הודעה לפי קוד השגיאה מהשרת
-  showServerError(status: number) {
-    if (status === 403) {
-      this.errorMessage.set('Only an admin can manage trips');
-    } else if (status === 409) {
-      this.errorMessage.set('Cannot edit or delete a trip that has bookings');
-    } else if (status === 400) {
-      this.errorMessage.set('Invalid data');
-    } else if (status === 404) {
-      this.errorMessage.set('Trip not found');
-    } else {
-      this.errorMessage.set('Something went wrong, please try again');
-    }
+  private serverErrorMessage(status: number): string {
+    if (status === 403) return 'Only an admin can manage trips';
+    if (status === 409) return 'Cannot edit or delete a trip that has bookings';
+    if (status === 400) return 'Invalid data';
+    if (status === 404) return 'Trip not found';
+    return 'Something went wrong, please try again';
   }
 }

@@ -3,20 +3,36 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Booking } from '../models/booking.model';
 import { API_URL } from '../api-url';
 
-// מוציא את הודעת השגיאה שהשרת שלח.
-// השרת מחזיר טקסט (למשל Conflict("את כבר רשומה לטיול הזה")),
-// ובשגיאת ולידציה (כמו [Range(1, 10)]) הוא מחזיר אובייקט עם errors
+// הודעה קצרה באנגלית בלבד: אותיות לטיניות, מספרים וסימני פיסוק, בלי עברית ובלי HTML
+function isShortEnglish(text: unknown): text is string {
+  return (
+    typeof text === 'string' &&
+    text.trim() !== '' &&
+    text.length <= 200 &&
+    /^[\x20-\x7E]+$/.test(text) &&
+    !text.trimStart().startsWith('<')
+  );
+}
+
+// מוציא את הודעת השגיאה שהשרת שלח, ומחזיר תמיד הודעה באנגלית.
+// השרת מחזיר טקסט (למשל Conflict("You are already booked on this trip")),
+// ובשגיאת ולידציה (כמו [Range(1, 10)]) הוא מחזיר אובייקט עם errors.
+// אם השרת קרס (500) או שלח טקסט שאינו הודעה קצרה באנגלית
+// (למשל פירוט חריגה או הודעה של SQL Server בעברית) - מציגים את fallback
 export function serverErrorText(err: HttpErrorResponse, fallback: string): string {
-  if (typeof err.error === 'string' && err.error !== '') {
+  if (err.status === 0) {
+    return 'Cannot connect to the server';
+  }
+  if (err.status >= 500) {
+    return fallback;
+  }
+  if (isShortEnglish(err.error)) {
     return err.error;
   }
   if (err.error?.errors) {
     // לוקחים את ההודעה הראשונה מתוך רשימת השגיאות
-    const first = Object.values(err.error.errors)[0] as string[];
-    if (first?.length) return first[0];
-  }
-  if (err.status === 0) {
-    return 'Cannot connect to the server';
+    const first = (Object.values(err.error.errors)[0] as string[] | undefined)?.[0];
+    if (isShortEnglish(first)) return first;
   }
   return fallback;
 }

@@ -1,7 +1,7 @@
 import { Component, signal, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
+import { form, FormField, required, min, max } from '@angular/forms/signals';
 import { TripsService } from '../../services/trips-service';
 import { BookingsService, serverErrorText } from '../../services/bookings-service';
 import { AuthService } from '../../services/auth-service';
@@ -11,7 +11,7 @@ import { tripImage } from '../../trip-image';
 
 // עמוד פרטי טיול: כל הפרטים, הרשמה עם כמות אנשים, וביטול
 @Component({
-  imports: [DatePipe, RouterLink, ReactiveFormsModule],
+  imports: [DatePipe, RouterLink, FormField],
   selector: 'app-trip-details',
   styleUrl: './trip-details.css',
   templateUrl: './trip-details.html',
@@ -29,25 +29,22 @@ export class TripDetails {
   sending = signal(false);                   // מחכים לתשובה מהשרת
 
   // כמות האנשים בהזמנה: אותו חוק כמו [Range(1, 10)] ב-CreateBookingDto בשרת
-  people = new FormControl<number>(1, {
-    nonNullable: true,
-    validators: [Validators.required, Validators.min(1), Validators.max(10)],
+  // (Signal Forms: המודל הוא signal, והטופס נבנה ממנו)
+  bookingModel = signal<{ people: number | null }>({ people: 1 });
+  bookingForm = form(this.bookingModel, (path) => {
+    required(path.people, { message: 'Number of travelers is required' });
+    min(path.people, 1, { message: 'At least 1 traveler' });
+    max(path.people, 10, { message: 'At most 10 travelers' });
   });
 
   // המחיר הכולל שיוצג לפני ההרשמה: כמות אנשים כפול מחיר
-  // (people הוא לא signal, ולכן שומרים את הערך שלו ב-signal בכל שינוי)
-  peopleValue = signal(1);
-  totalPrice = computed(() => (this.trip()?.price ?? 0) * this.peopleValue());
+  totalPrice = computed(() => (this.trip()?.price ?? 0) * (this.bookingModel().people ?? 0));
 
   // התמונה של הטיול (או תמונה לפי היעד, אם אין)
   image = computed(() => {
     const trip = this.trip();
     return trip ? tripImage(trip) : '';
   });
-
-  constructor() {
-    this.people.valueChanges.subscribe((v) => this.peopleValue.set(v ?? 0));
-  }
 
   // כשהעמוד נפתח: לוקחים את ה-id מהכתובת וטוענים
   ngOnInit() {
@@ -87,8 +84,9 @@ export class TripDetails {
     this.successMessage.set('');
 
     // בדיקה בצד הלקוח לפני שליחה
-    if (this.people.invalid) {
-      this.people.markAsTouched();
+    const people = this.bookingModel().people;
+    if (this.bookingForm.people().invalid() || people == null) {
+      this.bookingForm.people().markAsTouched();
       this.errorMessage.set('Number of travelers must be between 1 and 10');
       return;
     }
@@ -97,7 +95,7 @@ export class TripDetails {
     if (!user) return;
 
     this.sending.set(true);
-    this.bookingsService.addBooking(this.tripId, user.id, this.people.value).subscribe({
+    this.bookingsService.addBooking(this.tripId, user.id, people).subscribe({
       next: (booking) => {
         this.sending.set(false);
         this.myBooking.set(booking);
@@ -126,7 +124,7 @@ export class TripDetails {
       next: () => {
         this.sending.set(false);
         this.myBooking.set(null);
-        this.people.setValue(1);
+        this.bookingForm().reset({ people: 1 });
         this.successMessage.set('Your booking was cancelled');
         this.loadTrip();
       },

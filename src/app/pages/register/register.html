@@ -4,57 +4,54 @@
     <h1><app-logo /></h1>
     <p class="sub">Create a new account</p>
 
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- formRoot מחבר את הטופס ל-<form>: בלחיצה על submit הוא מסמן הכל כ"נגעו" ומריץ את ה-action -->
+    <form [formRoot]="registerForm">
 
       <!-- שם משתמש -->
       <label>Username</label>
-      <input type="text" formControlName="username" />
-      @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('required')) {
-        <p class="error">Username is required</p>
-      }
-      @if (registerForm.controls.username.touched && (registerForm.controls.username.hasError('minlength') || registerForm.controls.username.hasError('maxlength'))) {
-        <p class="error">Username must be 3 to 20 characters</p>
-      }
-      @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('pattern')) {
-        <p class="error">Only English letters, digits and underscores, no spaces</p>
+      <input type="text" [formField]="registerForm.username" />
+      @if (registerForm.username().touched()) {
+        @for (error of registerForm.username().errors(); track $index) {
+          <p class="error">{{ error.message }}</p>
+        }
       }
 
       <!-- אימייל -->
       <label>Email</label>
-      <input type="email" formControlName="email" />
-      @if (registerForm.controls.email.touched && registerForm.controls.email.hasError('required')) {
-        <p class="error">Email is required</p>
-      }
-      @if (registerForm.controls.email.touched && registerForm.controls.email.hasError('email')) {
-        <p class="error">Invalid email</p>
+      <input type="email" [formField]="registerForm.email" />
+      @if (registerForm.email().touched()) {
+        @for (error of registerForm.email().errors(); track $index) {
+          <p class="error">{{ error.message }}</p>
+        }
       }
 
       <!-- סיסמה -->
       <label>Password</label>
-      <input type="password" formControlName="password" />
-      @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('required')) {
-        <p class="error">Password is required</p>
-      }
-      @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('minlength')) {
-        <p class="error">Password must be at least 8 characters</p>
-      }
-      @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('pattern')) {
-        <p class="error">Password must contain at least one digit and one English letter</p>
+      <input type="password" [formField]="registerForm.password" />
+      @if (registerForm.password().touched()) {
+        @for (error of registerForm.password().errors(); track $index) {
+          <p class="error">{{ error.message }}</p>
+        }
       }
 
       <!-- אימות סיסמה -->
       <label>Confirm password</label>
-      <input type="password" formControlName="verifyPassword" />
-      @if (registerForm.controls.verifyPassword.touched && registerForm.controls.verifyPassword.hasError('required')) {
-        <p class="error">Please type the password again</p>
+      <input type="password" [formField]="registerForm.verifyPassword" />
+      @if (registerForm.verifyPassword().touched()) {
+        @for (error of registerForm.verifyPassword().errors(); track $index) {
+          <p class="error">{{ error.message }}</p>
+        }
       }
 
-      <!-- הודעת שגיאה כללית -->
-      @if (errorMessage()) {
-        <p class="error">{{ errorMessage() }}</p>
+      <!-- שגיאה מהשרת (נשמרת על הטופס כולו) -->
+      @for (error of registerForm().errors(); track $index) {
+        <p class="error">{{ error.message }}</p>
       }
 
-      <button type="submit" class="primary">Sign up</button>
+      <!-- הכפתור נעול בזמן שמחכים לשרת -->
+      <button type="submit" class="primary" [disabled]="registerForm().submitting()">
+        {{ registerForm().submitting() ? 'Signing up...' : 'Sign up' }}
+      </button>
     </form>
 
     <p class="bottom">Already have an account? <a routerLink="/login">Sign in</a></p>

@@ -1,35 +1,35 @@
-<!-- טופס סינון ומיון -->
-<form class="filters" [formGroup]="filtersForm" (ngSubmit)="onSearch()">
+<!-- טופס סינון ומיון (Signal Forms) -->
+<form class="filters" [formRoot]="filtersForm">
 
   <label>Destination
-    <input type="text" formControlName="destination" placeholder="e.g. Israel" />
+    <input type="text" [formField]="filtersForm.destination" placeholder="e.g. Israel" />
   </label>
 
   <label>Min price
-    <input type="number" formControlName="minPrice" />
+    <input type="number" [formField]="filtersForm.minPrice" />
   </label>
 
   <label>Max price
-    <input type="number" formControlName="maxPrice" />
+    <input type="number" [formField]="filtersForm.maxPrice" />
   </label>
 
   <label>From date
-    <input type="date" formControlName="fromDate" />
+    <input type="date" [formField]="filtersForm.fromDate" />
   </label>
 
   <label>To date
-    <input type="date" formControlName="toDate" />
+    <input type="date" [formField]="filtersForm.toDate" />
   </label>
 
   <label>Sort by
-    <select formControlName="sortBy">
+    <select [formField]="filtersForm.sortBy">
       <option value="date">Date</option>
       <option value="price">Price</option>
     </select>
   </label>
 
   <label>Order
-    <select formControlName="sortDir">
+    <select [formField]="filtersForm.sortDir">
       <option value="asc">Ascending</option>
       <option value="desc">Descending</option>
     </select>
@@ -49,6 +49,10 @@
   </div>
 </form>
 
-@if (errorMessage()) {
-  <p class="error">{{ errorMessage() }}</p>
+<!-- שגיאות טווח (מחיר / תאריכים) -->
+@for (error of filtersForm.maxPrice().errors(); track $index) {
+  <p class="error">{{ error.message }}</p>
+}
+@for (error of filtersForm.toDate().errors(); track $index) {
+  <p class="error">{{ error.message }}</p>
 }

@@ -87,8 +87,8 @@
         } @else {
           <!-- טופס הרשמה -->
           <label for="people">How many travelers? (1-10)</label>
-          <input id="people" type="number" min="1" max="10" [formControl]="people" />
-          @if (people.valid) {
+          <input id="people" type="number" [formField]="bookingForm.people" />
+          @if (bookingForm.people().valid()) {
             <div class="total">
               <span>Total to pay</span>
               <strong>₪{{ totalPrice() }}</strong>

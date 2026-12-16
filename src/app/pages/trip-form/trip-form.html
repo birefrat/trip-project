@@ -3,52 +3,64 @@
   <div class="form-box">
     <h1 class="section-title">{{ tripId() ? 'Edit trip' : 'Add trip' }}</h1>
 
-    <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
+    <!-- formRoot מחבר את הטופס ל-<form>: בלחיצה על submit הוא מסמן הכל כ"נגעו" ומריץ את ה-action -->
+    <form [formRoot]="tripForm">
 
       <label>Trip name</label>
-      <input type="text" formControlName="name" />
-      @if (tripForm.controls.name.touched && tripForm.controls.name.invalid) {
-        <p class="error">Name is required</p>
+      <input type="text" [formField]="tripForm.name" />
+      @if (tripForm.name().touched()) {
+        @for (error of tripForm.name().errors(); track $index) {
+          <p class="error">{{ error.message }}</p>
+        }
       }
 
       <label>Destination</label>
-      <input type="text" formControlName="destination" />
-      @if (tripForm.controls.destination.touched && tripForm.controls.destination.invalid) {
-        <p class="error">Destination is required</p>
+      <input type="text" [formField]="tripForm.destination" />
+      @if (tripForm.destination().touched()) {
+        @for (error of tripForm.destination().errors(); track $index) {
+          <p class="error">{{ error.message }}</p>
+        }
       }
 
       <!-- תאריך, מחיר ומקומות - בשורה אחת -->
       <div class="row">
         <div>
           <label>Date</label>
-          <input type="date" formControlName="date" />
-          @if (tripForm.controls.date.touched && tripForm.controls.date.invalid) {
-            <p class="error">Please choose a date</p>
+          <input type="date" [formField]="tripForm.date" />
+          @if (tripForm.date().touched()) {
+            @for (error of tripForm.date().errors(); track $index) {
+              <p class="error">{{ error.message }}</p>
+            }
           }
         </div>
         <div>
           <label>Price</label>
-          <input type="number" formControlName="price" />
-          @if (tripForm.controls.price.touched && tripForm.controls.price.invalid) {
-            <p class="error">Between 0 and 100,000</p>
+          <input type="number" [formField]="tripForm.price" />
+          @if (tripForm.price().touched()) {
+            <!-- מינימום ומקסימום מחזירים אותה הודעה - מציגים רק את הראשונה -->
+            @if (tripForm.price().errors()[0]; as error) {
+              <p class="error">{{ error.message }}</p>
+            }
           }
         </div>
         <div>
           <label>Max people</label>
-          <input type="number" formControlName="maxPeople" />
-          @if (tripForm.controls.maxPeople.touched && tripForm.controls.maxPeople.invalid) {
-            <p class="error">Between 1 and 500</p>
+          <input type="number" [formField]="tripForm.maxPeople" />
+          @if (tripForm.maxPeople().touched()) {
+            @if (tripForm.maxPeople().errors()[0]; as error) {
+              <p class="error">{{ error.message }}</p>
+            }
           }
         </div>
       </div>
 
       <label>Description</label>
-      <textarea rows="3" formControlName="description"></textarea>
+      <textarea rows="3" [formField]="tripForm.description"></textarea>
 
       <label>Image URL</label>
-      <input type="text" formControlName="imageUrl" />
+      <input type="text" [formField]="tripForm.imageUrl" />
 
-      <!-- תגיות -->
+      <!-- תגיות: הסימון מעדכן את tagIds במודל -->
       <label>Tags</label>
       <div class="tags">
         @for (tag of allTags; track tag.id) {
@@ -59,12 +71,20 @@
         }
       </div>
 
+      <!-- שגיאה מהשרת בשמירה (נשמרת על הטופס כולו) -->
+      @for (error of tripForm().errors(); track $index) {
+        <p class="error">{{ error.message }}</p>
+      }
+      <!-- שגיאה כללית: טעינה, מחיקה, או טופס לא תקין -->
       @if (errorMessage()) {
         <p class="error">{{ errorMessage() }}</p>
       }
 
       <div class="form-actions">
-        <button type="submit" class="primary">Save</button>
+        <!-- הכפתור נעול בזמן שמחכים לשרת -->
+        <button type="submit" class="primary" [disabled]="tripForm().submitting()">
+          {{ tripForm().submitting() ? 'Saving...' : 'Save' }}
+        </button>
         <!-- מחיקה: רק בעריכה -->
         @if (tripId()) {
           <button type="button" class="delete" (click)="onDelete()">Delete trip</button>
